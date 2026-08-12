@@ -1,16 +1,11 @@
 import json
 from fastapi import status
-from pathlib import Path
 from utils.responses import send_response
+from resources.constants import project_constants
 
 class UserService:
     def __init__(self):
-        users_file = (
-            Path(__file__).resolve().parents[1]
-            / "resources"
-            / "students"
-            / "students.json"
-        )
+        users_file = project_constants.PROJECT_ROOT / "resources" / "students" / "students.json"
 
         with users_file.open("r",encoding="utf-8") as file:
             self.users = json.load(file)
